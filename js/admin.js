@@ -1103,7 +1103,11 @@ function gerarDescricaoAutomatica() {
   // Frase 5: contato
   const frase5 = "Telefone: (31) 99984-5813.";
 
-  textareaDesc.value = [frase1, frase2, frase3, frase3b, frase4, frase5].filter(Boolean).join(" ");
+  // Frase 6: referência — só entra se o campo estiver preenchido
+  const refImovel = g("ref");
+  const frase6 = refImovel ? `Referência: ${refImovel}.` : "";
+
+  textareaDesc.value = [frase1, frase2, frase3, frase3b, frase4, frase5, frase6].filter(Boolean).join(" ");
   atualizarPreview();
   showToast("Descrição gerada!", "success");
 }
